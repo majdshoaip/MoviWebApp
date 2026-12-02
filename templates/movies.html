@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.name }}'s Movies - MoviWebApp{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <a class="back-link" href="{{ url_for('index') }}">&larr; Back to Users</a>
+    <h1>{{ user.name }}'s Movies</h1>
+    <p class="subtitle">Add a movie by title or manage existing favorites.</p>
+</section>
+
+<section class="form-panel">
+    <form class="inline-form" action="{{ url_for('add_movie', user_id=user.id) }}" method="post">
+        <label class="sr-only" for="movie-title">Movie title</label>
+        <input id="movie-title" type="text" name="title" placeholder="Enter movie title" required>
+        <button class="btn btn-primary" type="submit">Add Movie</button>
+    </form>
+</section>
+
+{% if movies %}
+    <ul class="card-grid">
+        {% for movie in movies %}
+            <li class="card movie-card">
+                {% if movie.poster_url and movie.poster_url != 'N/A' %}
+                    <img class="movie-poster" src="{{ movie.poster_url }}" alt="{{ movie.name }} poster">
+                {% else %}
+                    <div class="poster-fallback">No Poster Available</div>
+                {% endif %}
+
+                <div class="movie-details">
+                    <h2>{{ movie.name }}</h2>
+                    <p class="meta">Year: {{ movie.year if movie.year else 'Unknown' }}</p>
+                    <p class="meta">Director: {{ movie.director if movie.director else 'Unknown' }}</p>
+                </div>
+
+                <div class="movie-actions">
+                    <form class="update-form" action="{{ url_for('update_movie', user_id=user.id, movie_id=movie.id) }}" method="post">
+                        <label class="sr-only" for="new-title-{{ movie.id }}">New title</label>
+                        <input id="new-title-{{ movie.id }}" type="text" name="new_title" value="{{ movie.name }}" placeholder="New title" required>
+                        <button class="btn btn-secondary" type="submit">Update</button>
+                    </form>
+                    <form class="delete-form" action="{{ url_for('delete_movie', user_id=user.id, movie_id=movie.id) }}" method="post">
+                        <button class="btn btn-danger" type="submit">Delete</button>
+                    </form>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="empty-state">No movies added yet. Search and add a movie above.</p>
+{% endif %}
+{% endblock %}

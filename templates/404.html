@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - MoviWebApp{% endblock %}
+
+{% block content %}
+<section class="error-state">
+    <h1>404 - Page Not Found</h1>
+    <p class="subtitle">Sorry, the page or record you requested could not be found.</p>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">Back to Users</a>
+</section>
+{% endblock %}
